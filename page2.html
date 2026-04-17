@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Kedua - Data Diri Lengkap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f0f4ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 2rem 0;
+        }
+        .card-form {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(79, 70, 229, 0.10);
+            border: 1.5px solid #e0e7ff;
+        }
+        h2 {
+            font-weight: 700;
+            color: #3730a3;
+            letter-spacing: -0.5px;
+        }
+        .step-badge {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4338ca;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 3px 14px;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .form-control {
+            border-radius: 10px;
+            border: 1.5px solid #e0e7ff;
+            padding: 10px 14px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+        .form-control:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+        .radio-option, .check-option {
+            position: relative;
+        }
+        .radio-option input[type="radio"],
+        .check-option input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+        }
+        .radio-option label,
+        .check-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1.5px solid #e0e7ff;
+            border-radius: 10px;
+            padding: 9px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            transition: all 0.18s;
+            background: #f9fafb;
+            white-space: nowrap;
+        }
+        .radio-option input[type="radio"]:checked + label,
+        .check-option input[type="checkbox"]:checked + label {
+            background: #ede9fe;
+            border-color: #6366f1;
+            color: #4338ca;
+            font-weight: 600;
+        }
+        .radio-option label:hover,
+        .check-option label:hover {
+            border-color: #a5b4fc;
+            background: #f0f0ff;
+        }
+        .btn-mutualan {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px 0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 2px solid #e1306c;
+            color: #e1306c;
+            background: #fff5f8;
+            text-decoration: none;
+            transition: all 0.18s;
+            letter-spacing: 0.1px;
+        }
+        .btn-mutualan:hover {
+            background: #e1306c;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .btn-mutualan:active { transform: scale(0.98); }
+
+        .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            color: #9ca3af;
+            font-size: 13.5px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .btn-back:hover { color: #6366f1; }
+
+        .error-msg {
+            font-size: 12.5px;
+            color: #ef4444;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .field-hint {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="container" style="max-width: 480px;">
+    <div class="card-form">
+        <div class="step-badge">Langkah 2 dari 2</div>
+        <h2 class="mb-1">Data Diri Lengkap</h2>
+        <p style="color:#6b7280; font-size:14px; margin-bottom:1.6rem;">Lengkapi informasi kamu di bawah ini.</p>
+
+        <form id="dataForm" novalidate>
+
+            <!-- Nama (preloaded) -->
+            <div class="mb-3">
+                <label for="nama" class="form-label">Nama Lengkap</label>
+                <input type="text" id="nama" class="form-control" placeholder="Masukkan nama kamu">
+                <div id="namaError" class="error-msg">Nama harus diisi!</div>
+            </div>
+
+            <!-- Umur -->
+            <div class="mb-3">
+                <label for="umur" class="form-label">Umur</label>
+                <input type="number" id="umur" class="form-control" placeholder="Masukkan umur kamu" min="1" max="120">
+                <div class="field-hint">Masukkan angka antara 1–120</div>
+                <div id="umurError" class="error-msg">Umur harus diisi dengan angka yang valid!</div>
+            </div>
+
+            <!-- Jenis Kelamin (preloaded) -->
+            <div class="mb-3">
+                <label class="form-label">Jenis Kelamin</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" name="jk" id="laki" value="Laki-laki">
+                        <label for="laki">♂ Laki-laki</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="jk" id="perempuan" value="Perempuan">
+                        <label for="perempuan">♀ Perempuan</label>
+                    </div>
+                </div>
+                <div id="jkError" class="error-msg">Jenis kelamin harus dipilih!</div>
+            </div>
+
+            <!-- Hobi -->
+            <div class="mb-4">
+                <label class="form-label">Hobi</label>
+                <div class="field-hint" style="margin-bottom: 8px;">Pilih minimal satu hobi</div>
+                <div class="checkbox-group">
+                    <div class="check-option">
+                        <input type="checkbox" name="hobi" id="olahraga" value="Olahraga">
+                        <label for="olahraga">🏃 Olahraga</label>
+                    </div>
+                    <div class="check-option">
+                        <input type="checkbox" name="hobi" id="belajar" value="Belajar">
+                        <label for="belajar">📚 Belajar</label>
+                    </div>
+                    <div class="check-option">
+                        <input type="checkbox" name="hobi" id="mancing" value="Mancing">
+                        <label for="mancing">🎣 Mancing</label>
+                    </div>
+                </div>
+                <div id="hobiError" class="error-msg">Minimal satu hobi harus dipilih!</div>
+            </div>
+
+        </form>
+
+        <!-- Tombol Mutualan Yuk -->
+        <a href="https://www.instagram.com/faiqfarmz_/" target="_blank" class="btn-mutualan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            Mutualan Yuk!
+        </a>
+
+        <a href="index.html" class="btn-back">← Kembali ke Halaman Utama</a>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        const nama = localStorage.getItem('nama');
+        const jk = localStorage.getItem('jk');
+        if (nama) document.getElementById('nama').value = nama;
+        if (jk) {
+            const radio = document.querySelector(`input[name="jk"][value="${jk}"]`);
+            if (radio) radio.checked = true;
+        }
+    });
+
+    document.getElementById('dataForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const nama = document.getElementById('nama').value.trim();
+        const umur = document.getElementById('umur').value.trim();
+        const jk = document.querySelector('input[name="jk"]:checked');
+        const hobi = document.querySelectorAll('input[name="hobi"]:checked');
+        let valid = true;
+
+        document.getElementById('namaError').style.display = 'none';
+        document.getElementById('umurError').style.display = 'none';
+        document.getElementById('jkError').style.display = 'none';
+        document.getElementById('hobiError').style.display = 'none';
+
+        if (!nama) {
+            document.getElementById('namaError').style.display = 'block';
+            valid = false;
+        }
+
+        if (!umur || isNaN(umur) || Number(umur) <= 0 || Number(umur) > 120) {
+            document.getElementById('umurError').style.display = 'block';
+            valid = false;
+        }
+
+        if (!jk) {
+            document.getElementById('jkError').style.display = 'block';
+            valid = false;
+        }
+
+        if (hobi.length === 0) {
+            document.getElementById('hobiError').style.display = 'block';
+            valid = false;
+        }
+
+        if (valid) {
+            localStorage.setItem('nama', nama);
+            localStorage.setItem('umur', umur);
+            localStorage.setItem('jk', jk.value);
+            localStorage.setItem('hobi', JSON.stringify(Array.from(hobi).map(cb => cb.value)));
+            window.location.href = 'data-diri.html';
+        }
+    });
+</script>
+</body>
+</html>
